@@ -9,6 +9,7 @@ interface Props {
 
 const { id = 'cta' } = Astro.props;
 const linkedIn = siteConfig.social.find((s) => s.icon === 'linkedin');
+const email = siteConfig.contact.email;
 ---
 
 <section class="wrap sec-tight" id={id} aria-labelledby="cta-h">
@@ -21,10 +22,16 @@ const linkedIn = siteConfig.social.find((s) => s.icon === 'linkedin');
     <p>{cta.body}</p>
 
     {
-      linkedIn && (
+      email ? (
         <div class="cta-actions">
-          <Button href={linkedIn.href} variant="ink">{cta.primaryLabel}</Button>
+          <Button href={`mailto:${email}`} variant="ink" icon="mail">{email}</Button>
         </div>
+      ) : (
+        linkedIn && (
+          <div class="cta-actions">
+            <Button href={linkedIn.href} variant="ink">{cta.primaryLabel}</Button>
+          </div>
+        )
       )
     }
   </div>
